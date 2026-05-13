@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solicitud en proceso</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #7e57c2; /* púrpura predominante */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      color: #fff;
+    }
+    .mensaje {
+      background: rgba(255,255,255,0.08);
+      padding: 40px;
+      border-radius: 16px;
+      text-align: center;
+      max-width: 420px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      animation: fadeIn 1.2s ease-in-out;
+    }
+    h1 {
+      font-size: 22px;
+      margin-bottom: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    p {
+      font-size: 15px;
+      margin-bottom: 25px;
+    }
+    .loader {
+      border: 5px solid rgba(255,255,255,0.3);
+      border-top: 5px solid #00c4b3; /* acento turquesa */
+      border-radius: 50%;
+      width: 55px;
+      height: 55px;
+      margin: 0 auto;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeText {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .hidden {
+      display: none;
+    }
+    .icon {
+      width: 36px;
+      height: 36px;
+    }
+    .final {
+      animation: fadeText 1.5s ease-in-out;
+    }
+  </style>
+</head>
+<body>
+  <div class="mensaje">
+    <h1 id="titulo">
+      <!-- Ícono vectorial de proceso -->
+      <svg class="icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+        <rect x="12" y="8" width="40" height="48" rx="4" fill="#7e57c2"/>
+        <path d="M20 24h24M20 32h24M20 40h24" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        <path d="M24 16l6 6 10-10" stroke="#00c4b3" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+      Tu solicitud está en proceso
+    </h1>
+    <p id="texto">Estamos revisando tu información. Pronto te daremos una respuesta.</p>
+    <div class="loader" id="loader"></div>
+  </div>
+
+  <script>
+    // Después de 4 segundos, ocultar loader y mostrar mensaje final con ícono vectorial de éxito
+    setTimeout(() => {
+      document.getElementById('loader').classList.add('hidden');
+      document.getElementById('titulo').innerHTML = `
+        <svg class="icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 4l24 12v20c0 12-8 22-24 24-16-2-24-12-24-24V16z" fill="#7e57c2"/>
+          <path d="M22 32l8 8 12-12" stroke="#00c4b3" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </svg>
+        Solicitud registrada exitosamente`;
+      document.getElementById('texto').textContent = "Gracias por usar Yape. Te contactaremos pronto.";
+      document.getElementById('texto').classList.add('final');
+    }, 4000);
+  </script>
+</body>
+</html>
